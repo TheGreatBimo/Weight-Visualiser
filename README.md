@@ -6,14 +6,14 @@ Manim visualizer that renders a neuron's incoming weights as a green/red heatmap
 **Requirements:** Python 3, [Manim Community](https://www.manim.community/), NumPy.
 The models are pickled `Network` objects, so `network_v2.py` must be in the same folder to load them.
 
-1. Open `visualiser.py` and edit two lines in `construct()`:
+1. Open `main.py` and edit two lines in `construct()`:
    ```python
    neuron = 1        # which output/hidden neuron to visualise
    model = linear    # linear or nonlinear
    ```
 2. Run:
    ```bash
-   manim -pqh visualiser.py Animation
+   manim -pqh main.py Frame
    ```
 3. Since the scene has no animations, Manim saves a single image to
    `images/`. The `-p` flag opens it automatically.
