@@ -2,14 +2,16 @@ from manim import *
 import numpy as np
 import pickle
 
-linear = 'model_linear.pkl'
-non_linear = 'model_nonlinear.pkl'
+NEURON = 1
+MODEL = "linear" # "linear" or "nonlinear"
+
+config.output_file = f"{MODEL}_neuron{NEURON}"
 
 def get_color(value):
     return (RED if value < 0 else GREEN)
 
-def get_weight_table(model,neuron):
-    with open(model,'rb') as f:
+def get_weight_table(neuron):
+    with open(f"model_{MODEL}.pkl", "rb") as f:
         mlp = pickle.load(f)
     values = mlp.weights[0][neuron]
 
@@ -38,13 +40,11 @@ class Frame(Scene):
 
     def construct(self):
 
-        neuron = 1 # which neuron
-        model = linear # switch between linear and nonlinear
-
+        neuron = NEURON # which neuron
         side_length = 0.2
-        square_grid = self.grid(get_weight_table(model,neuron),side_length,buff_ratio=0)
+        square_grid = self.grid(get_weight_table(neuron),side_length,buff_ratio=0)
 
-        number = Text(f"Weights for neuron {neuron} ({'linear' if model == linear else 'nonlinear'}):").scale(0.5)
+        number = Text(f"Weights for neuron {neuron} ({MODEL}):").scale(0.5)
         number.to_edge(UP)
 
         square_grid.next_to(number,DOWN,buff=0.2)
